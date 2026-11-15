@@ -1,57 +1,48 @@
-/* Hub: modules expand to show their topics; ready topics link to their own page. */
+/* Index: menu, overall progress, the five modules, and the compulsory case-study question. */
 (function(){
 "use strict";
-var C=window.CATALOG;
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-var KEY="smm-rm-hub-open";
-var open={};
-try{ open=JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){ open=null; }
-if(!open){ open={}; C.modules.forEach(function(m){ if(m.topics.some(function(t){return t.file;})) open[m.id]=1; }); }
-var hash=(location.hash||"").replace("#","");
-if(/^m[1-5]$/.test(hash)) open[hash]=1;
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(open)); }catch(e){} }
+var C=window.CATALOG, Q=window.PYQ, P=window.PYQ_PAPERS, S=window.SMM, esc=S.esc;
+S.setTheme("home");
+function two(n){ return (n<10?"0":"")+n; }
 
-/* reading progress saved by each topic page (ticked readings / all readings) */
-function progressHTML(file){
-  var p=null; try{ p=JSON.parse(localStorage.getItem("smm-rm-sum-"+file)||"null"); }catch(e){ p=null; }
-  if(!p || !p.t) return "";
-  var pct=(p.p!=null)?p.p:p.d*100/p.t, full=p.d>=p.t;
-  if(!pct && !p.d) return "";
-  var shown=(pct>0 && pct<1)?"<1":Math.floor(pct);
-  return '<span class="tprog'+(full?' full':'')+'"><span class="tbar" aria-hidden="true"><i style="width:'+Math.min(100,pct)+'%"></i></span>'+
-    (full?'All '+p.t+' readings done':shown+'% read · '+p.d+' of '+p.t+' readings done')+'</span>';
+function modRows(){
+  return C.modules.map(function(m){
+    var c=S.moduleCounts(m), pct=c.t?c.d*100/c.t:0, pages=m.topics.filter(function(t){return t.file;}).length;
+    var nq=(Q[m.id]||[]).length;
+    return '<li class="mod '+m.id+'"><a href="'+m.id+'.html"><span class="no">'+two(m.n)+'</span>'+
+      '<span class="mi"><b>'+esc(m.title)+'</b><span class="mm">'+nq+' question topics · '+pages+' of '+m.topics.length+' session pages · '+Math.floor(pct)+'% done</span></span>'+
+      '<span class="mtrack"><span class="track" aria-hidden="true"><i class="fill" style="width:'+Math.min(100,pct)+'%"></i></span></span>'+
+      '<span class="arr" aria-hidden="true">→</span></a></li>';
+  }).join("");
+}
+function caseRows(){
+  var d=S.load(S.CASE_KEY);
+  return Q.cases.map(function(q){ var on=!!d[q.id];
+    return '<li class="row'+(on?' on':'')+'" data-id="'+esc(q.id)+'">'+S.tickBtn(on,"Done: "+q.t)+
+      '<div class="rt"><b>'+esc(q.t)+'</b><div class="meta">'+q.asked.map(function(a){ return '<span class="chip">'+esc(P[a[0]])+' · Q'+esc(a[1])+' · <b>'+a[2]+'</b> marks</span>'; }).join("")+'</div></div></li>'; }).join("");
 }
 
-var total=0, readyN=0;
-C.modules.forEach(function(m){ total+=m.topics.length; readyN+=m.topics.filter(function(t){return t.file;}).length; });
-document.getElementById("statReady").textContent=readyN;
-document.getElementById("statTotal").textContent=total;
+var app=document.getElementById("app");
+function render(){
+  app.innerHTML='<div class="page">'+S.top({pills:S.modPills("home").concat([{label:"Case study",href:"#cases",ghost:true}]),progLabel:"Whole course progress"})+
+  '<main>'+
+  '<section class="hero wrap"><div class="kicker">22MDM32 · VTU MBA</div>'+
+    '<h1><span class="thin">Social Media Marketing</span>Reading <span class="pink">map</span></h1></section>'+
+  '<section class="sec wrap" id="modules"><div class="shead"><h2>Modules</h2><span class="tlabel">Primary readings come from the last three papers</span></div><ul class="mods">'+modRows()+'</ul></section>'+
+  '<section class="sec wrap cases" id="cases"><div class="shead"><h2>Case study</h2><span class="tlabel">Q.8 · compulsory · every paper</span></div><ul class="rows">'+caseRows()+'</ul></section>'+
+  '</main>'+
+  S.footer('Five modules · <span class="pink">forty sessions</span>',C.modules.map(function(m){ return {label:"M"+m.n,href:m.id+".html"}; }))+
+  '</div>';
+  var c=S.allCounts(); S.setProg(app,c.d,c.t,"of the course");
+}
+render();
+S.onReturn(render);
 
-var list=document.getElementById("modules");
-C.modules.forEach(function(m){
-  var r=m.topics.filter(function(t){return t.file;}).length;
-  var li=document.createElement("li");
-  li.className="module "+m.id+(open[m.id]?" open":"");
-  li.id=m.id;
-  var tid="topics-"+m.id;
-  var rows=m.topics.map(function(t){
-    if(t.file) return '<li class="ready"><span class="sn">'+esc(t.s)+'</span><span class="tn"><a href="'+t.file+'">'+esc(t.title)+'</a>'+progressHTML(t.file)+'</span><span class="st">Ready</span></li>';
-    return '<li class="soon"><span class="sn">'+esc(t.s)+'</span><span class="tn">'+esc(t.title)+'</span><span class="st">Coming</span></li>';
-  }).join("");
-  li.innerHTML='<button type="button" aria-expanded="'+(open[m.id]?"true":"false")+'" aria-controls="'+tid+'">'+
-    '<span class="mnum">'+m.n+'</span><span><span class="mtitle">'+esc(m.title)+'</span><span class="mmeta"><span>'+m.hours+' hours · '+m.topics.length+' topics · '+esc(m.topics[0].s)+'–'+esc(m.topics[m.topics.length-1].s)+'</span>'+(r?'<span class="ready">'+r+' ready</span>':'<span>none ready yet</span>')+'</span></span>'+
-    '<span class="chev" aria-hidden="true"></span></button><ul class="topics" id="'+tid+'">'+rows+'</ul><div class="mgloss"></div>';
-  var ul=li.querySelector(".topics"); ul.hidden=!open[m.id];
-  var gw=li.querySelector(".mgloss"); gw.hidden=!open[m.id];
-  if(window.SMMGlossary) SMMGlossary.render(gw,m,null);
-  li.querySelector("button").addEventListener("click",function(){
-    var on=!li.classList.contains("open");
-    li.classList.toggle("open",on); ul.hidden=!on; gw.hidden=!on;
-    this.setAttribute("aria-expanded",String(on));
-    if(on) open[m.id]=1; else delete open[m.id];
-    save();
-  });
-  list.appendChild(li);
+app.addEventListener("click",function(e){
+  var b=e.target.closest(".tick"); if(!b) return;
+  var li=b.closest(".row"), id=li.getAttribute("data-id"), on=b.getAttribute("aria-pressed")!=="true", d=S.load(S.CASE_KEY);
+  if(on) d[id]=1; else delete d[id]; S.save(S.CASE_KEY,d);
+  b.setAttribute("aria-pressed",String(on)); li.classList.toggle("on",on);
+  var c=S.allCounts(); S.setProg(app,c.d,c.t,"of the course");
 });
-if(/^m[1-5]$/.test(hash)){ var t=document.getElementById(hash); if(t) setTimeout(function(){ t.scrollIntoView({block:"start"}); },0); }
 })();

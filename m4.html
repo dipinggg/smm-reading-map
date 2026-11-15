@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en" class="m4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Module 4 · SMM Reading Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+/* SMM Reading Map · Editorial Mono
+   Black and white do the work; one pink accent; thin lines, not shadows.
+   Pastels appear only as soft gradient washes. Type: Instrument Serif + Inter. */
+
+:root{
+  --canvas:#FFFFFF; --panel:#FFFFFF;
+  --ink:#000000; --ink-soft:#252525; --muted:#5B5B5B; --faint:#808080;
+  --hair:#949494; --hair-soft:#D9D9D9;
+  --action:#FF6A7B; --action-text:#D63D52; --teal:#0F7C72;
+  --mint:#CFF5E7; --peach:#FFE1CC; --lilac:#E5DDFF; --sky:#D6E9FF; --blush:#FFE0E5;
+  --wash:var(--blush); --glow:85%; --bw:46%; --bw2:12%;
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --canvas:#000000; --panel:#161616;
+    --ink:#FFFFFF; --ink-soft:#E6E6E6; --muted:#A6A6A6; --faint:#808080;
+    --hair:#3D3D3D; --hair-soft:#262626;
+    --action-text:#FF6A7B; --teal:#5EDBCB; --glow:20%; --bw:17%; --bw2:6%;
+  }
+}
+:root[data-theme="dark"]{
+  --canvas:#000000; --panel:#161616;
+  --ink:#FFFFFF; --ink-soft:#E6E6E6; --muted:#A6A6A6; --faint:#808080;
+  --hair:#3D3D3D; --hair-soft:#262626;
+  --action-text:#FF6A7B; --teal:#5EDBCB; --glow:20%; --bw:17%; --bw2:6%;
+}
+/* module washes */
+.m1{--wash:var(--mint)} .m2{--wash:var(--peach)} .m3{--wash:var(--lilac)}
+.m4{--wash:var(--sky)} .m5{--wash:var(--blush)} .home{--wash:var(--blush)}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font:400 16px/1.5 var(--sans); letter-spacing:-0.012em;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--wash) var(--bw), var(--canvas)) 0%,
+                    color-mix(in srgb, var(--wash) var(--bw2), var(--canvas)) 340px,
+                    var(--canvas) 720px);
+  background-color:var(--canvas);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+::selection{background:var(--action); color:#000}
+
+.page{max-width:1020px; margin:0 auto; min-height:100vh; overflow-x:clip;
+  border-inline:1px solid color-mix(in srgb, var(--hair) 55%, transparent)}
+@media (max-width:1060px){ .page{border-inline:0} }
+.wrap{padding-inline:32px}
+@media (max-width:640px){ .wrap{padding-inline:16px} }
+
+/* ---------- top bar + progress ---------- */
+.top{position:sticky; top:0; z-index:40;
+  background:color-mix(in srgb, var(--canvas) 86%, transparent);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--hair)}
+.top .bar{display:flex; align-items:center; gap:16px; min-height:54px}
+.mark{font:500 14px/1 var(--sans); letter-spacing:-0.012em; text-decoration:none; white-space:nowrap}
+.mark b{font-weight:500}
+.pills{display:flex; gap:6px; margin-left:auto; overflow-x:auto; scrollbar-width:none; padding-block:8px}
+.pills::-webkit-scrollbar{display:none}
+.pill{font:400 11px/1 var(--sans); letter-spacing:0.071em; text-transform:uppercase;
+  color:var(--ink-soft); text-decoration:none; border:1px solid var(--hair);
+  border-radius:999px; padding:7px 12px; white-space:nowrap; background:transparent}
+.pill:hover{border-color:var(--ink); color:var(--ink)}
+.pill.now{background:var(--ink); color:var(--canvas); border-color:var(--ink)}
+.pill.ghost{border-color:transparent; color:var(--muted)}
+.pill.ghost:hover{color:var(--ink)}
+
+.prog{display:flex; align-items:center; gap:14px; padding-bottom:12px}
+.track{display:block; flex:1; height:6px; border:1px solid var(--hair); border-radius:999px; overflow:hidden;
+  background:color-mix(in srgb, var(--canvas) 60%, transparent)}
+.fill{display:block; height:100%; width:0%;
+  background:linear-gradient(90deg, var(--action), var(--action-text));
+  border-radius:999px; transition:width .6s cubic-bezier(.3,.7,.3,1)}
+.pnum{font:400 11px/1.4 var(--sans); letter-spacing:0.071em; text-transform:uppercase;
+  color:var(--muted); white-space:nowrap}
+.pnum b{color:var(--action-text); font-weight:500}
+
+/* ---------- hero / title ---------- */
+.hero{position:relative; padding-block:72px 48px; overflow:visible}
+@media (max-width:640px){ .hero{padding-block:48px 32px} }
+.hero::before{content:""; position:absolute; inset:-120px -60px auto -60px; height:420px;
+  background:radial-gradient(55% 60% at 28% 38%, color-mix(in srgb, var(--wash) var(--glow), transparent), transparent 72%);
+  pointer-events:none; z-index:-1; animation:breathe 9s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1); opacity:.75} to{transform:scale(1.1); opacity:1}}
+.kicker{font:400 12px/1.4 var(--sans); letter-spacing:0.071em; text-transform:uppercase; color:var(--muted)}
+.kicker a{color:inherit; text-decoration:none}
+.kicker a:hover{color:var(--ink)}
+h1{font:400 clamp(42px,7.2vw,84px)/0.97 var(--serif); letter-spacing:-0.025em; margin:14px 0 0; max-width:17ch}
+h1 .pink{color:var(--action-text)}
+h1 .thin{font:300 clamp(34px,5.4vw,62px)/1.02 var(--sans); letter-spacing:-0.065em; display:block; margin-bottom:6px}
+.sub{font:400 15px/1.5 var(--sans); color:var(--muted); margin-top:18px; max-width:52ch}
+
+/* ---------- sections ---------- */
+section.sec{padding-block:56px; border-top:1px solid var(--hair)}
+@media (max-width:640px){ section.sec{padding-block:40px} }
+.shead{display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; margin-bottom:8px}
+.shead h2{font:400 clamp(30px,4.6vw,52px)/1 var(--serif); letter-spacing:-0.025em; margin:0}
+.tlabel{font:400 11px/1.6 var(--sans); letter-spacing:0.071em; text-transform:uppercase; color:var(--muted)}
+.snote{font:400 13px/1.5 var(--sans); color:var(--faint); margin:6px 0 0; max-width:60ch}
+
+/* ---------- tick rows ---------- */
+ul.rows{list-style:none; margin:26px 0 0; padding:0}
+.row{display:flex; align-items:flex-start; gap:14px; padding:16px 0; border-top:1px solid var(--hair-soft)}
+.row:first-child{border-top:0}
+.tick{flex:none; width:19px; height:19px; margin-top:2px; border:1px solid var(--ink); border-radius:4px;
+  background:transparent; cursor:pointer; display:grid; place-items:center; padding:0;
+  transition:background .18s, transform .18s}
+.tick svg{width:11px; height:11px; stroke:var(--canvas); stroke-width:2.4; fill:none;
+  stroke-dasharray:16; stroke-dashoffset:16; transition:stroke-dashoffset .25s ease .05s}
+.tick[aria-pressed="true"]{background:var(--ink)}
+.tick[aria-pressed="true"] svg{stroke-dashoffset:0}
+.tick:active{transform:scale(.88)}
+.tick:focus-visible, .pill:focus-visible, a:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
+.rt{min-width:0; flex:1}
+.rt b{font:500 16px/1.35 var(--sans); letter-spacing:-0.012em; display:block}
+.row.on .rt b{color:var(--muted)}
+.rt .meta{display:flex; flex-wrap:wrap; gap:6px 10px; margin-top:7px; align-items:center}
+.chip{font:500 11px/1 var(--sans); letter-spacing:0.02em; color:var(--ink-soft);
+  border:1px solid var(--hair); border-radius:999px; padding:4px 9px; white-space:nowrap}
+.rt .chip b, .chip b{display:inline; font:600 11px/1 var(--sans); letter-spacing:0.02em; color:var(--ink)}
+.readref{font:400 13px/1.5 var(--sans); color:var(--muted)}
+.readref a{color:var(--teal); text-decoration:none}
+.readref a:hover{text-decoration:underline}
+.pg{flex:none; font:400 12px/1.5 var(--sans); letter-spacing:0.02em; color:var(--muted);
+  margin-top:3px; text-align:right; max-width:130px}
+.rowlink{text-decoration:none}
+.rowlink:hover b{color:var(--action-text)}
+.srclink{text-decoration:none}
+.srclink:hover{color:var(--action-text)}
+.booklab{font:400 11px/1.6 var(--sans); letter-spacing:0.071em; text-transform:uppercase;
+  color:var(--faint); padding:22px 0 2px; border-top:1px solid var(--hair-soft); margin-top:4px}
+
+/* module page: session rows */
+.snum{flex:none; width:44px; font:400 22px/1.1 var(--serif); letter-spacing:-0.02em; color:var(--ink-soft); margin-top:0}
+.ring{flex:none; width:22px; height:22px; margin-top:2px}
+.ring circle{fill:none}
+.ring .rtrk{stroke:var(--hair); stroke-width:2}
+.ring .rfill{stroke:var(--action-text); stroke-width:2.6; stroke-linecap:round;
+  transform:rotate(-90deg); transform-origin:center; transition:stroke-dashoffset .6s ease}
+.pct{font:400 12px/1.5 var(--sans); color:var(--muted); white-space:nowrap; margin-top:3px}
+.soon{color:var(--faint)}
+
+/* ---------- index: module list ---------- */
+.mods{list-style:none; margin:26px 0 0; padding:0}
+.mod{border-top:1px solid var(--hair)}
+.mod a{display:flex; align-items:center; gap:22px; padding:26px 0; text-decoration:none; position:relative}
+.mod .no{font:400 clamp(34px,5vw,54px)/1 var(--serif); letter-spacing:-0.025em; color:var(--ink);
+  width:70px; flex:none}
+.mod .mi{flex:1; min-width:0}
+.mod .mi b{font:500 17px/1.3 var(--sans); letter-spacing:-0.03em; display:block}
+.mod .mi .mm{font:400 12px/1.5 var(--sans); color:var(--muted); margin-top:3px; display:block}
+.mod .mtrack{width:140px; flex:none}
+.mod .arr{flex:none; font:300 26px/1 var(--sans); color:var(--faint); transition:transform .2s, color .2s}
+.mod a:hover .arr{transform:translateX(6px); color:var(--action-text)}
+.mod a::after{content:""; position:absolute; inset:0 -16px; border-radius:12px;
+  background:color-mix(in srgb, var(--wash) 40%, transparent); opacity:0; transition:opacity .2s; z-index:-1}
+.mod a:hover::after{opacity:1}
+@media (max-width:640px){ .mod .mtrack{display:none} .mod a{gap:14px} .mod .no{width:52px} }
+
+/* ---------- tier map ---------- */
+.mapsec{position:relative}
+.mapwrap{position:relative; max-width:640px; margin:10px auto 0}
+.mapwrap::before{content:""; position:absolute; inset:6%;
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--wash) var(--glow), transparent), transparent 78%);
+  border-radius:50%; animation:breathe 8s ease-in-out infinite alternate; pointer-events:none}
+.tiermap{display:block; width:100%; height:auto; position:relative}
+.tiermap .orbit{fill:none; stroke:var(--hair); stroke-width:1; stroke-dasharray:3 6; opacity:.8;
+  transform-origin:center; animation:spin 160s linear infinite}
+.tiermap .orbit.o2{animation-direction:reverse; animation-duration:220s}
+.tiermap .spoke{stroke:var(--hair); stroke-width:1}
+.tiermap .cpulse{fill:none; stroke:var(--action); stroke-width:1.4; opacity:0;
+  animation:pulse 4.5s ease-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%{opacity:.7; transform:scale(.6)} 70%{opacity:0; transform:scale(1.25)} 100%{opacity:0}}
+.tiermap .cpulse, .tiermap .node{transform-box:fill-box; transform-origin:center}
+.tiermap .cmid{font:400 28px/1 var(--serif); letter-spacing:-0.02em; fill:var(--ink)}
+.tiermap .csub{font:500 11px var(--sans); letter-spacing:.09em; fill:var(--action-text); text-transform:uppercase}
+.tiermap .node{cursor:pointer}
+.tiermap .node .dot{fill:var(--canvas); stroke:var(--ink); stroke-width:1.3; transition:stroke-width .2s}
+.tiermap .node:hover .dot{stroke-width:2.4}
+.tiermap .node .n{font:500 15px var(--sans); fill:var(--ink)}
+.tiermap .node .arc-t{fill:none; stroke:var(--hair-soft); stroke-width:2.4}
+.tiermap .node .arc{fill:none; stroke:var(--action-text); stroke-width:2.8; stroke-linecap:round;
+  transition:stroke-dashoffset .7s cubic-bezier(.3,.7,.3,1)}
+.tiermap .lab{font:500 12px var(--sans); letter-spacing:-0.01em; fill:var(--ink-soft)}
+.tiermap .lab2{font:400 10.5px var(--sans); fill:var(--faint)}
+.tiermap .tlab{font:400 10px var(--sans); letter-spacing:.09em; fill:var(--faint)}
+.tiermap a{text-decoration:none}
+.tiermap .tlab:hover{fill:var(--action-text)}
+/* entrance */
+.mapwrap .node, .mapwrap .labg{opacity:0; transform:scale(.6); transition:opacity .5s ease, transform .6s cubic-bezier(.2,.8,.3,1.2)}
+.mapwrap .spoke{stroke-dasharray:var(--len,200); stroke-dashoffset:var(--len,200); transition:stroke-dashoffset .9s ease}
+.mapwrap.in .node, .mapwrap.in .labg{opacity:1; transform:scale(1)}
+.mapwrap.in .spoke{stroke-dashoffset:0}
+.mapwrap.in .fl{animation:floaty 6s ease-in-out infinite alternate}
+@keyframes floaty{from{translate:0 -3px} to{translate:0 3px}}
+.node.flash .dot{stroke:var(--action-text); stroke-width:2.6}
+.tiermap .cmid{fill:#000}
+.tiermap .csub{fill:#D63D52}
+.tiermap .otrack{fill:none; stroke:var(--hair-soft); stroke-width:1}
+.tiermap .comet{transform-origin:340px 340px; animation:spin 14s linear infinite}
+.tiermap .comet.c2{animation-duration:38s; animation-direction:reverse}
+.tiermap .ch{fill:var(--action-text)}
+.tiermap .ch2{fill:var(--teal)}
+.tiermap .cpulse.p2{animation-delay:2.25s}
+.tiermap .tb circle{fill:var(--canvas); stroke:var(--ink); stroke-width:1; transition:fill .2s}
+.tiermap .tb text{font:500 11px var(--sans); fill:var(--ink)}
+.tiermap .tb:hover circle{fill:var(--action)}
+.tiermap .tb:hover text{fill:#000}
+.mapwrap .labg{transform-box:fill-box; transform-origin:center}
+.legend{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px}
+.legend .pill{text-transform:none; letter-spacing:0; font-size:12px}
+.snote a{color:var(--teal); text-decoration:none}
+.snote a:hover{text-decoration:underline}
+.row.hi{background:color-mix(in srgb, var(--wash) 45%, transparent); border-radius:10px;
+  padding-inline:12px; margin-inline:-12px}
+
+/* ---------- case list ---------- */
+.cases .row .rt b{font-weight:500}
+
+/* ---------- dark closing band ---------- */
+.end{--canvas:#000; --ink:#FFF; --muted:#A6A6A6; --hair:#3D3D3D; --teal:#5EDBCB; --action-text:#FF6A7B;
+  background:#000; color:#FFF; border-top:1px solid #000; margin-top:64px; position:relative; overflow:hidden}
+.end::before{content:""; position:absolute; inset:auto -120px -180px auto; width:440px; height:320px;
+  background:radial-gradient(closest-side, rgba(255,106,123,.28), transparent 72%); pointer-events:none}
+.end .wrap{display:flex; flex-wrap:wrap; gap:10px 28px; align-items:baseline; padding-block:30px}
+.end .eline{font:400 20px/1.2 var(--serif); letter-spacing:-0.02em}
+.end .eline .pink{color:#FF6A7B}
+.end nav{margin-left:auto; display:flex; gap:20px}
+.end a{font:500 12px/1.67 var(--sans); color:#5EDBCB; text-decoration:none}
+.end a:hover{text-decoration:underline}
+.end .fine{flex-basis:100%; font:500 12px/1.67 var(--sans); color:#808080}
+
+@media (prefers-reduced-motion:reduce){
+  *, *::before, *::after{animation:none !important; transition:none !important}
+  html{scroll-behavior:auto}
+  .mapwrap .node, .mapwrap .labg{opacity:1; transform:none}
+  .mapwrap .spoke{stroke-dashoffset:0}
+}
+
+@media (max-width:640px){
+  .tiermap .lab{font-size:21px}
+  .tiermap .node .n{font-size:22px}
+  .tiermap .tb text{font-size:16px}
+  .tiermap .tb circle{r:16px}
+  .tiermap .cmid{font-size:26px}
+  .tiermap .csub{font-size:16px}
+}
+
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* Modules and topics for 22MDM32, in course-plan session order. A topic with a `file` has a page. */
+window.CATALOG = {
+ course:"22MDM32 Social Media Marketing",
+ modules:[
+  {id:"m1",n:1,title:"Introduction to Social Media Marketing",hours:8,topics:[
+   {s:"S1",title:"Introduction to the concept of social media"},
+   {s:"S2",title:"Social media marketing: definition"},
+   {s:"S3",title:"Uses and scope of social media marketing"},
+   {s:"S4",title:"Social media platforms: Facebook and YouTube"},
+   {s:"S5",title:"Social media platforms: LinkedIn, Instagram, Twitter (X), Snapchat"},
+   {s:"S6",title:"Social media marketing advantages and limitations"},
+   {s:"S7",title:"Social media marketing strategies",file:"m1-strategies.html"},
+   {s:"S8",title:"Influencers: role and types"}]},
+  {id:"m2",n:2,title:"Content Designing for Social Media Platforms",hours:8,topics:[
+   {s:"S9",title:"Basics of content creation",file:"m2-basics.html"},
+   {s:"S10",title:"Content process: planning and strategy",file:"m2-planning.html"},
+   {s:"S11",title:"Content process: content creation",file:"m2-creation.html"},
+   {s:"S12",title:"Content process: content optimisation",file:"m2-optimization.html"},
+   {s:"S13",title:"Content process: content distribution",file:"m2-distribution.html"},
+   {s:"S14",title:"Content process: measurement and analysis",file:"m2-measurement.html"},
+   {s:"S15",title:"Content mix (sales, interactive, informative posts) and the impact of colours"},
+   {s:"S16",title:"Tools for content creation: Canva, Natural Readers, Adobe Express, Picsart, Graphionica"}]},
+  {id:"m3",n:3,title:"Facebook and Instagram Advertising and Marketing",hours:8,topics:[
+   {s:"S17",title:"Facebook and Instagram as advertising and marketing media",file:"m3-meta.html"},
+   {s:"S18",title:"Characteristics of Facebook marketing",file:"m3-facebook.html"},
+   {s:"S19",title:"Characteristics of Instagram marketing",file:"m3-instagram.html"},
+   {s:"S20",title:"Facebook Marketplace",file:"m3-marketplace.html"},
+   {s:"S21",title:"Facebook and Instagram ads: objectives",file:"m3-objectives.html"},
+   {s:"S22",title:"Types of ad",file:"m3-adtypes.html"},
+   {s:"S23",title:"Targeting",file:"m3-targeting.html"},
+   {s:"S24",title:"Dimensions",file:"m3-dimensions.html"}]},
+  {id:"m4",n:4,title:"Twitter, LinkedIn, YouTube and Snapchat",hours:7,topics:[
+   {s:"S25",title:"Twitter (X): introduction, overview, characteristics"},
+   {s:"S26",title:"LinkedIn: introduction, overview, characteristics"},
+   {s:"S27",title:"YouTube: introduction, overview, characteristics"},
+   {s:"S28",title:"Snapchat, and what each platform is used for"},
+   {s:"S29",title:"Profile building and crafting a summary for marketing"},
+   {s:"S30",title:"Creating and uploading videos"},
+   {s:"S31",title:"Use of hashtags; targeting the audience"}]},
+  {id:"m5",n:5,title:"Social Media Privacy and Policy",hours:9,topics:[
+   {s:"S32",title:"Social media privacy and its importance"},
+   {s:"S33",title:"Privacy concerns and challenges on platforms"},
+   {s:"S34",title:"Indian law: IT Act 2000"},
+   {s:"S35",title:"Indian law: data protection (now the DPDP Act 2023) and its implications"},
+   {s:"S36",title:"Platform privacy policies: Facebook and Instagram"},
+   {s:"S37",title:"Platform privacy policies: X, LinkedIn and others"},
+   {s:"S38",title:"Ethics: data use, user rights, content moderation"},
+   {s:"S39",title:"Data protection: secure settings, phishing, social engineering"},
+   {s:"S40",title:"AI and blockchain for privacy; emerging security trends"}]}
+ ]
+};
+
+</script>
+<script>
+/* Previous-year questions for 22MDM32, grouped into topics. Source: Dipin's module-wise PYQ
+   document (three SEE papers: Dec 2024/Jan 2025, June/July 2025, Dec 2025/Jan 2026).
+   Each entry: id (tick key), t (the topic as a question), asked [paper, question, marks],
+   read (where the answer lives), s (sessions it belongs to). Wording follows the papers. */
+window.PYQ_PAPERS = { D24: "Dec 24–Jan 25", J25: "Jun–Jul 25", D25: "Dec 25–Jan 26" };
+window.PYQ = {
+m1: [
+ { id: "pq-m1-meaning", t: "Meaning of the term “social media”", asked: [["J25", "7a", 3], ["D25", "2a", 3]], read: "Tuten pp. 2–3 · Zahay pp. 2–3", s: ["S1", "S2"] },
+ { id: "pq-m1-types", t: "Different types of social media marketing", asked: [["J25", "3a", 3], ["D25", "1a", 3]], read: "Tuten pp. 4–6 (the four zones) · p. 17", s: ["S2", "S3"] },
+ { id: "pq-m1-scope", t: "Uses and scope of social media marketing", asked: [["D24", "7c", 10], ["J25", "1c", 10], ["D25", "1c", 10]], read: "Tuten pp. 15–20 · Zahay pp. 86–88", s: ["S3"] },
+ { id: "pq-m1-adv", t: "Advantages and disadvantages of social media (marketing)", asked: [["D24", "1c", 10], ["J25", "2c", 10], ["D25", "3c", 10]], read: "Tuten pp. 15–20, 19 · Zahay pp. 4–12, 86–88", s: ["S6"] },
+ { id: "pq-m1-infl", t: "Influencers: concept, roles and types", asked: [["D24", "1a", 3], ["D24", "6b", 7], ["J25", "4c", 10], ["D25", "4c", 10]], read: "Tuten pp. 94, 97–100 · Zahay pp. 116–119", s: ["S8"] }
+],
+m2: [
+ { id: "pq-m2-forms", t: "Forms of content creation", asked: [["D24", "1b", 7]], read: "Tuten pp. 128–131 · Zahay pp. 157–164", s: ["S9"] },
+ { id: "pq-m2-process", t: "Process of content creation, step by step", asked: [["D24", "2b", 7], ["J25", "7b", 7], ["D25", "3b", 7]], read: "Tuten pp. 132–135 · Zahay pp. 125–128, 169–175", s: ["S10", "S11"] },
+ { id: "pq-m2-tools", t: "Five tools used for content creation", asked: [["D24", "3c", 10], ["J25", "6c", 10], ["D25", "5c", 10]], read: "Zahay pp. 243–247 · each tool’s own help pages", s: ["S16"] },
+ { id: "pq-m2-colour", t: "Impact and importance of colours", asked: [["D24", "4a", 3], ["J25", "2a", 3], ["D25", "7a", 3]], read: "Labrecque & Milne (2012) · Singh (2006) · Zahay pp. 169–170", s: ["S15"] },
+ { id: "pq-m2-mix", t: "Content mix: sales, interactive and informative posts", asked: [["D24", "4c", 10], ["D24", "6a", 3], ["J25", "1a", 3], ["D25", "3a", 3]], read: "Tuten pp. 129, 134, 183–187 · Zahay pp. 38–39", s: ["S15"] }
+],
+m3: [
+ { id: "pq-m3-fb", t: "Benefits of Facebook marketing", asked: [["D24", "2a", 3]], read: "Tuten pp. 116–119 · Zahay pp. 89–95", s: ["S17", "S18"] },
+ { id: "pq-m3-ads", t: "Carousel ads, and the types of Instagram ads", asked: [["D24", "3a", 3], ["J25", "6a", 3], ["D25", "4a", 3]], read: "Meta Ads Guide · Zahay pp. 110–115", s: ["S22", "S19"] },
+ { id: "pq-m3-mkt", t: "Facebook Marketplace: meaning, features, how to buy and sell", asked: [["D24", "5a", 3], ["D24", "5c", 10], ["D24", "6c", 10], ["J25", "7c", 10], ["D25", "2c", 10]], read: "Tuten pp. 173–190 · Meta’s Commerce Policies", s: ["S20"] },
+ { id: "pq-m3-list", t: "The user-friendly listing process", asked: [["J25", "4a", 3], ["D25", "6a", 3]], read: "Tuten pp. 173–176 · Meta’s Commerce Policies", s: ["S20"] },
+ { id: "pq-m3-target", t: "Facebook and Instagram advertisement targeting", asked: [["D24", "5b", 7], ["D24", "7a", 3], ["J25", "2b", 7], ["D25", "1b", 7]], read: "Tuten pp. 72–77 · Zahay pp. 44–59 · Meta’s audience pages", s: ["S23"] }
+],
+m4: [
+ { id: "pq-m4-char", t: "Characteristics of Twitter (X) and LinkedIn", asked: [["D24", "4b", 7], ["J25", "1b", 7], ["D25", "2b", 7]], read: "Tuten pp. 82, 114 · Zahay pp. 89–95", s: ["S25", "S26"] },
+ { id: "pq-m4-prof", t: "Profile and account building on Twitter and LinkedIn", asked: [["D24", "2c", 10]], read: "Tuten pp. 61–64, 109 · Zahay p. 29", s: ["S29"] }
+],
+m5: [
+ { id: "pq-m5-mean", t: "Meaning and importance of social media privacy", asked: [["J25", "5a", 3], ["J25", "4b", 7], ["D25", "5a", 3], ["D25", "4b", 7]], read: "Zahay pp. 224–226 · Tuten p. 77", s: ["S32"] },
+ { id: "pq-m5-conc", t: "Privacy concerns and challenges on social media platforms", asked: [["D24", "3b", 7], ["J25", "5c", 10], ["J25", "6b", 7], ["D25", "6b", 7], ["D25", "6c", 10]], read: "Zahay pp. 222–226 · Tuten pp. 61–63, 91", s: ["S33"] },
+ { id: "pq-m5-law", t: "Indian law: IT Act 2000 and the Data Protection Bill (now the DPDP Act 2023)", asked: [["D24", "7b", 7]], read: "India Code · PRS and PIB explainers", s: ["S34", "S35"] },
+ { id: "pq-m5-strat", t: "Strategies for data protection", asked: [["J25", "3b", 7], ["D25", "5b", 7]], read: "Tuten pp. 51–54 · secure-settings checklists", s: ["S39"] },
+ { id: "pq-m5-ai", t: "Role of AI and blockchain in enhancing privacy", asked: [["J25", "3c", 10], ["D25", "7b", 7]], read: "Zahay pp. 96–102", s: ["S40"] },
+ { id: "pq-m5-trend", t: "Emerging trends in social media security, and future challenges", asked: [["J25", "5b", 7], ["D25", "7c", 10]], read: "Zahay pp. 96–102 · DSCI", s: ["S40"] }
+],
+cases: [
+ { id: "pq-c-nike", t: "Nike “You Can’t Stop Us” — campaign strategy and loyalty", asked: [["D24", "8", 20]] },
+ { id: "pq-c-ca", t: "Facebook and Cambridge Analytica — advertising and data privacy", asked: [["J25", "8", 20]] },
+ { id: "pq-c-brew", t: "UrbanBrew Coffee — platform-wise content and engagement", asked: [["D25", "8", 20]] }
+]
+};
+
+</script>
+<script>
+/* Shared bits for every page: storage, the top menu, the progress bar, tick buttons, the footer. */
+(function(){
+"use strict";
+var C=window.CATALOG;
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function load(k){ try{ return JSON.parse(localStorage.getItem(k)||"null")||{}; }catch(e){ return {}; } }
+function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+var PYQ_KEY="smm-rm-pyq", COV_KEY="smm-rm-cov", CASE_KEY="smm-rm-case";
+function summary(file){ var p=null; try{ p=JSON.parse(localStorage.getItem("smm-rm-sum-"+file)||"null"); }catch(e){} return p; }
+/* how far a session is: 0..1. Sessions with a page use what that page saved; others use the "covered" tick. */
+function sessionFrac(t){
+  if(t.file){ var p=summary(t.file); if(!p||!p.t) return 0; return Math.min(1,(p.p!=null?p.p:p.d*100/p.t)/100); }
+  return load(COV_KEY)[t.s]?1:0;
+}
+function moduleCounts(m){
+  var pyq=(window.PYQ[m.id]||[]), pd=load(PYQ_KEY);
+  var d=pyq.filter(function(q){return pd[q.id];}).length;
+  var s=m.topics.reduce(function(a,t){return a+sessionFrac(t);},0);
+  return {d:d+s, t:pyq.length+m.topics.length};
+}
+function allCounts(){
+  var d=0,t=0; C.modules.forEach(function(m){ var c=moduleCounts(m); d+=c.d; t+=c.t; });
+  var cs=window.PYQ.cases, cd=load(CASE_KEY);
+  d+=cs.filter(function(q){return cd[q.id];}).length; t+=cs.length;
+  return {d:d,t:t};
+}
+function modOf(s){ for(var i=0;i<C.modules.length;i++){ var m=C.modules[i]; if(m.topics.some(function(t){return t.s===s;})) return m; } return null; }
+function sessionHref(s){ var m=modOf(s); if(!m) return null; var t=m.topics.filter(function(x){return x.s===s;})[0]; return t.file||null; }
+
+var CHECK='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.4 4.9 9.2 10 3"/></svg>';
+function tickBtn(on,label){ return '<button type="button" class="tick" aria-pressed="'+(on?"true":"false")+'" aria-label="'+esc(label)+'">'+CHECK+'</button>'; }
+
+/* top menu: brand, pills, then the progress bar */
+function top(o){
+  var pills=o.pills.map(function(p){ return '<a class="pill'+(p.now?' now':'')+(p.ghost?' ghost':'')+'" href="'+esc(p.href)+'">'+esc(p.label)+'</a>'; }).join("");
+  return '<header class="top"><div class="wrap"><div class="bar"><a class="mark" href="index.html">SMM <b>Reading Map</b></a><nav class="pills" aria-label="Menu">'+pills+'</nav></div>'+
+    '<div class="prog"><span class="track" role="progressbar" aria-label="'+esc(o.progLabel)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="fill"></i></span><span class="pnum"></span></div></div></header>';
+}
+function setProg(root,d,t,word){
+  var pct=t?d*100/t:0, shown=(pct>0&&pct<1)?"<1":Math.floor(pct);
+  var f=root.querySelector(".fill"); if(f) f.style.width=Math.min(100,pct)+"%";
+  var b=root.querySelector(".track"); if(b) b.setAttribute("aria-valuenow",String(Math.round(pct)));
+  var n=root.querySelector(".pnum"); if(n) n.innerHTML='<b>'+shown+'%</b> '+esc(word||"done");
+}
+function modPills(now){
+  return [{label:"Index",href:"index.html",now:now==="home"}].concat(C.modules.map(function(m){ return {label:"M"+m.n,href:m.id+".html",now:now===m.id}; }));
+}
+function footer(line,links){
+  return '<footer class="end"><div class="wrap"><span class="eline">'+line+'</span><nav>'+
+    links.map(function(l){return '<a href="'+esc(l.href)+'">'+esc(l.label)+'</a>';}).join("")+
+    '</nav><span class="fine">Ticks are saved in this browser only.</span></div></footer>';
+}
+function setTheme(cls){ document.documentElement.classList.add(cls); }
+/* refresh numbers when coming back to a page from the browser's back button */
+function onReturn(fn){ window.addEventListener("pageshow",function(e){ if(e.persisted) fn(); }); window.addEventListener("storage",fn); }
+
+window.SMM={esc:esc,load:load,save:save,PYQ_KEY:PYQ_KEY,COV_KEY:COV_KEY,CASE_KEY:CASE_KEY,summary:summary,
+  sessionFrac:sessionFrac,moduleCounts:moduleCounts,allCounts:allCounts,modOf:modOf,sessionHref:sessionHref,
+  tickBtn:tickBtn,top:top,setProg:setProg,modPills:modPills,footer:footer,setTheme:setTheme,onReturn:onReturn};
+})();
+
+</script>
+<script>
+window.MODPAGE="m4";
+</script>
+<script>
+/* Module start page: menu, progress bar, the module's past-paper questions to tick off,
+   and its sessions (pages show how far you have read; the rest get a "covered" tick). */
+(function(){
+"use strict";
+var C=window.CATALOG, Q=window.PYQ, P=window.PYQ_PAPERS, S=window.SMM, esc=S.esc;
+var m=C.modules.filter(function(x){return x.id===window.MODPAGE;})[0];
+S.setTheme(m.id);
+var qs=Q[m.id]||[];
+var idx=C.modules.indexOf(m), nextM=C.modules[idx+1], prevM=C.modules[idx-1];
+
+function two(n){ return (n<10?"0":"")+n; }
+function asked(q){ return q.asked.map(function(a){ return '<span class="chip">'+esc(P[a[0]])+' · Q'+esc(a[1])+' · <b>'+a[2]+'</b> marks</span>'; }).join(""); }
+function sessLinks(q){
+  return (q.s||[]).map(function(s){ var h=S.sessionHref(s); return h?'<a href="'+h+'">'+esc(s)+' ›</a>':esc(s); }).join(" · ");
+}
+function pyqRows(){
+  var d=S.load(S.PYQ_KEY);
+  return qs.map(function(q){ var on=!!d[q.id];
+    return '<li class="row'+(on?' on':'')+'" data-kind="pyq" data-id="'+esc(q.id)+'">'+S.tickBtn(on,"Done: "+q.t)+
+      '<div class="rt"><b>'+esc(q.t)+'</b><div class="meta">'+asked(q)+'</div>'+
+      '<div class="meta"><span class="readref">'+sessLinks(q)+' · Read: '+esc(q.read)+'</span></div></div></li>'; }).join("");
+}
+var RC=2*Math.PI*9;
+function ring(fr){ return '<svg class="ring" viewBox="0 0 22 22" aria-hidden="true"><circle class="rtrk" cx="11" cy="11" r="9"/><circle class="rfill" cx="11" cy="11" r="9" stroke-dasharray="'+RC.toFixed(1)+'" stroke-dashoffset="'+(RC*(1-fr)).toFixed(1)+'"/></svg>'; }
+function sessRows(){
+  var cov=S.load(S.COV_KEY);
+  return m.topics.map(function(t){
+    if(t.file){
+      var fr=S.sessionFrac(t), pct=Math.floor(fr*100);
+      return '<li class="row" data-s="'+esc(t.s)+'">'+ring(fr)+'<span class="snum">'+esc(t.s)+'</span>'+
+        '<div class="rt"><a class="rowlink" href="'+esc(t.file)+'"><b>'+esc(t.title)+'</b></a></div><span class="pct">'+pct+'%</span></li>';
+    }
+    var on=!!cov[t.s];
+    return '<li class="row'+(on?' on':'')+'" data-kind="cov" data-id="'+esc(t.s)+'">'+S.tickBtn(on,"Covered: "+t.title)+'<span class="snum">'+esc(t.s)+'</span>'+
+      '<div class="rt"><b>'+esc(t.title)+'</b></div><span class="pct soon">No page yet</span></li>';
+  }).join("");
+}
+
+var app=document.getElementById("app");
+function render(){
+  app.innerHTML='<div class="page">'+S.top({pills:S.modPills(m.id).concat([{label:"Primary",href:"#primary",ghost:true},{label:"Sessions",href:"#sessions",ghost:true}]),progLabel:"Module "+m.n+" progress"})+
+  '<main>'+
+  '<section class="hero wrap"><div class="kicker">'+m.hours+' hours · '+esc(m.topics[0].s)+'–'+esc(m.topics[m.topics.length-1].s)+'</div>'+
+    '<h1><span class="thin">Module '+two(m.n)+'</span>'+esc(m.title)+'</h1></section>'+
+  '<section class="sec wrap" id="primary"><div class="shead"><h2>Primary</h2><span class="tlabel">From the question papers · '+qs.length+' topics</span></div>'+
+    (qs.length?'<ul class="rows">'+pyqRows()+'</ul>':'<p class="snote">No questions from this module in the last three papers.</p>')+'</section>'+
+  '<section class="sec wrap" id="sessions"><div class="shead"><h2>Sessions</h2><span class="tlabel">In teaching order</span></div><ul class="rows">'+sessRows()+'</ul></section>'+
+  '</main>'+
+  S.footer('Module '+m.n+' · <span class="pink">'+esc(m.title)+'</span>',
+    [{label:"Index",href:"index.html"}].concat(prevM?[{label:"‹ M"+prevM.n,href:prevM.id+".html"}]:[]).concat(nextM?[{label:"M"+nextM.n+" ›",href:nextM.id+".html"}]:[]))+
+  '</div>';
+  prog();
+}
+function prog(){ var c=S.moduleCounts(m); S.setProg(app,c.d,c.t,"of Module "+m.n); }
+render();
+S.onReturn(render);
+
+app.addEventListener("click",function(e){
+  var b=e.target.closest(".tick"); if(!b) return;
+  var li=b.closest(".row"), k=li.getAttribute("data-kind"), id=li.getAttribute("data-id");
+  var on=b.getAttribute("aria-pressed")!=="true", key=k==="pyq"?S.PYQ_KEY:S.COV_KEY, d=S.load(key);
+  if(on) d[id]=1; else delete d[id]; S.save(key,d);
+  b.setAttribute("aria-pressed",String(on)); li.classList.toggle("on",on);
+  prog();
+});
+})();
+
+</script>
+</body>
+</html>
