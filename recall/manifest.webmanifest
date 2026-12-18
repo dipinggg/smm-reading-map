@@ -1,0 +1,14 @@
+{
+  "name": "Recall flashcards",
+  "short_name": "Recall",
+  "description": "Flashcards for Social Media Marketing (22MDM32, VTU MBA), with past-exam tags.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
